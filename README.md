@@ -54,6 +54,28 @@ KC01 et KC02 partagent le même état applicatif via PostgreSQL — pas de synch
 
 > Détails techniques dans [`docs/ha-setup.md`](docs/ha-setup.md) et [`docs/load-testing.md`](docs/load-testing.md)
 
+## 📸 Captures
+
+**Page de connexion Keycloak (realm EYDIE-LAB)**
+
+![Connexion Keycloak](screenshots/readme/keycloak-login.png)
+
+**Accès à l'application protégée après authentification + MFA**
+
+![Page protégée](screenshots/readme/page-protegee.png)
+
+**Tableau des tests de validation de l'architecture**
+
+![Tests de validation](screenshots/readme/tests-validation.png)
+
+**Haute disponibilité AD : réplication entre SRV-AD01 et SRV-AD02**
+
+![Réplication AD](screenshots/readme/ha-ad-replication.png)
+
+**Test de charge k6 : 782 requêtes, 100 % de succès**
+
+![Résultats k6](screenshots/readme/k6-resultats.png)
+
 ## 🔗 Lien avec le SOC
 
 Le SOC (Wazuh) supervise les événements de ce lab Zero Trust (authentifications, échecs MFA, anomalies OIDC) sans que les deux réseaux soient fusionnés. Le flux passe par une interface dédiée sur OPNsense, avec des règles de pare-feu restreintes au strict nécessaire (remontée des logs vers Wazuh uniquement).
