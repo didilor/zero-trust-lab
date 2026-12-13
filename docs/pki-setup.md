@@ -1,4 +1,4 @@
-# PKI Setup — SRV-PKI (AD CS)
+# PKI Setup - SRV-PKI (AD CS)
 
 ## Objectif
 
@@ -34,7 +34,7 @@ Install-AdcsCertificationAuthority `
     -ValidityPeriodUnits 10
 ```
 
-> Le choix entre CA racine autonome (Standalone) ou intégrée à l'AD (Enterprise CA) dépend de si SRV-PKI est joint ou non au domaine `m21.lab`/AD1 — à trancher selon l'architecture retenue. Une Enterprise CA simplifie la distribution automatique du certificat racine aux machines du domaine via GPO.
+> Le choix entre CA racine autonome (Standalone) ou intégrée à l'AD (Enterprise CA) dépend de si SRV-PKI est joint ou non au domaine `m21.lab`/AD1 : à trancher selon l'architecture retenue. Une Enterprise CA simplifie la distribution automatique du certificat racine aux machines du domaine via GPO.
 
 ## Modèles de certificats (templates)
 
@@ -51,12 +51,12 @@ Si Enterprise CA : créer des modèles dédiés pour chaque usage :
 
 - **Keycloak** : certificat serveur pour HTTPS + LDAPS (communication avec SRV-AD1)
 - **SRV-WEB (NGINX)** : certificat serveur pour HTTPS côté client
-- Renouvellement à anticiper avant expiration — documenter la durée de validité choisie pour chaque certificat émis
+- Renouvellement à anticiper avant expiration : documenter la durée de validité choisie pour chaque certificat émis
 
 ## Points de vigilance
 
 - La **clé privée de la CA racine** est l'élément le plus sensible de tout le lab : jamais exportée, jamais versionnée
-- Aucune clé privée de service (Keycloak, NGINX) ne doit être commitée dans le repo — seul le certificat public de la CA (`ca-public/*.crt`) peut être partagé sans risque, voir `.gitignore`
+- Aucune clé privée de service (Keycloak, NGINX) ne doit être commitée dans le repo : seul le certificat public de la CA (`ca-public/*.crt`) peut être partagé sans risque, voir `.gitignore`
 - Documenter dans ce fichier toute révocation ou renouvellement effectué, pour garder une trace de la gestion du cycle de vie
 
 ---

@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Permettre au SOC (Wazuh) de superviser les événements du lab Zero Trust (EYDIE-LAB) — authentifications, échecs MFA, anomalies OIDC — sans fusionner les deux réseaux, qui doivent rester isolés l'un de l'autre par principe.
+Permettre au SOC (Wazuh) de superviser les événements du lab Zero Trust (EYDIE-LAB) - authentifications, échecs MFA, anomalies OIDC - sans fusionner les deux réseaux, qui doivent rester isolés l'un de l'autre par principe.
 
 ## Contexte
 
@@ -29,13 +29,13 @@ Bridge SOC (192.168.50.0/24)        Bridge Zero Trust
 
 ## Règles de pare-feu
 
-Seul le flux nécessaire à la supervision est autorisé, dans un seul sens (Zero Trust → SOC) :
+Seul le flux nécessaire à la supervision est autorisé, dans un seul sens (Zero Trust -> SOC) :
 
 | Source | Destination | Port | Objectif |
 |---|---|---|---|
 | VMs EYDIE-LAB (SRV-AD1, SRV-PKI, Keycloak, SRV-WEB, client) | Wazuh (192.168.50.40) | 1514 (agent Wazuh, TCP/UDP), 514 (syslog) | Remontée des logs/événements vers le SIEM |
 
-Tout le reste (SOC → Zero Trust, Zero Trust → SOC hors Wazuh) reste bloqué par défaut sur l'interface OPT1.
+Tout le reste (SOC -> Zero Trust, Zero Trust -> SOC hors Wazuh) reste bloqué par défaut sur l'interface OPT1.
 
 ## Supervision côté Wazuh
 
@@ -53,11 +53,11 @@ Tout le reste (SOC → Zero Trust, Zero Trust → SOC hors Wazuh) reste bloqué 
 
 ## Statut
 
-Interconnexion **planifiée, à mettre en œuvre** — dépend de la stabilisation complète du lab Zero Trust et de l'ajout de l'interface OPT1 côté OPNsense.
+Interconnexion **planifiée, à mettre en œuvre** : dépend de la stabilisation complète du lab Zero Trust et de l'ajout de l'interface OPT1 côté OPNsense.
 
 ## Points de vigilance
 
-- Ne jamais élargir les règles au-delà du strict flux de supervision (pas d'accès administratif SOC → Zero Trust ou inverse)
+- Ne jamais élargir les règles au-delà du strict flux de supervision (pas d'accès administratif SOC -> Zero Trust ou inverse)
 - Documenter ici toute évolution des règles de pare-feu une fois l'interconnexion mise en œuvre
 - Vérifier régulièrement que l'isolation reste effective (pas de règle "any/any" ajoutée par erreur lors d'un dépannage)
 

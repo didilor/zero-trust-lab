@@ -1,4 +1,4 @@
-Haute disponibilité — Active Directory & Keycloak
+Haute disponibilité : Active Directory & Keycloak
 
 Ce document décrit la mise en œuvre de la haute disponibilité sur les deux composants d'authentification du lab (Active Directory et Keycloak), ajoutée après le déploiement initial pour supprimer les points de défaillance uniques identifiés lors du bilan du lab de base.
 
@@ -15,7 +15,7 @@ SRV-DB01	Base PostgreSQL partagée (état Keycloak)	192.168.226.23
 Haute disponibilité Active Directory
 Déploiement de SRV-AD02
 
-SRV-AD02 a été installée à partir d'une installation propre de Windows Server 2025 — pas de clonage, déconseillé pour un contrôleur de domaine. La machine a été jointe au domaine en tant que serveur membre, puis promue en contrôleur de domaine additionnel via l'assistant AD DS, avec le service DNS activé sur ce second nœud.
+SRV-AD02 a été installée à partir d'une installation propre de Windows Server 2025 : pas de clonage, déconseillé pour un contrôleur de domaine. La machine a été jointe au domaine en tant que serveur membre, puis promue en contrôleur de domaine additionnel via l'assistant AD DS, avec le service DNS activé sur ce second nœud.
 
 Spécifications : 4096 Mo RAM, 2 vCPU, disque 60 Go.
 
@@ -36,7 +36,7 @@ La commande a retourné l'ensemble des comptes utilisateurs sans erreur, confirm
 Haute disponibilité Keycloak
 Principe : base de données partagée
 
-Par défaut, chaque instance Keycloak utilise une base de données locale. Cloner une VM Keycloak ne suffit donc pas — chaque nœud évoluerait de manière indépendante après la copie. La solution retenue externalise la base sur une machine dédiée (SRV-DB01, PostgreSQL), à laquelle les deux nœuds Keycloak se connectent.
+Par défaut, chaque instance Keycloak utilise une base de données locale. Cloner une VM Keycloak ne suffit donc pas : chaque nœud évoluerait de manière indépendante après la copie. La solution retenue externalise la base sur une machine dédiée (SRV-DB01, PostgreSQL), à laquelle les deux nœuds Keycloak se connectent.
 
 Mise en place de SRV-DB01
 
@@ -55,11 +55,11 @@ db-password=********
 
 La synchronisation avec Active Directory (fédération LDAP) a été relancée depuis la console d'administration, restaurant l'accès à l'ensemble des comptes.
 
-Keycloak n'est pas configuré en service systemd sur ce lab — démarrage manuel via sudo /opt/keycloak/bin/kc.sh start --hostname-strict=false (le sudo est nécessaire, sinon erreur de permissions sur le rebuild Quarkus). C'est une amélioration identifiée pour la suite.
+Keycloak n'est pas configuré en service systemd sur ce lab : démarrage manuel via sudo /opt/keycloak/bin/kc.sh start --hostname-strict=false (le sudo est nécessaire, sinon erreur de permissions sur le rebuild Quarkus). C'est une amélioration identifiée pour la suite.
 
 Déploiement de SRV-KC02
 
-SRV-KC02 a été obtenue par clonage complet de SRV-KC01. Après les ajustements post-clonage classiques (machine-id, hostname, IP), SRV-KC02 a été configurée avec la même connexion PostgreSQL que SRV-KC01. Dès le premier démarrage, l'interface d'administration a affiché directement le même realm et les mêmes utilisateurs, sans réimport ni resynchronisation — preuve que les deux nœuds partagent le même état applicatif en temps réel.
+SRV-KC02 a été obtenue par clonage complet de SRV-KC01. Après les ajustements post-clonage classiques (machine-id, hostname, IP), SRV-KC02 a été configurée avec la même connexion PostgreSQL que SRV-KC01. Dès le premier démarrage, l'interface d'administration a affiché directement le même realm et les mêmes utilisateurs, sans réimport ni resynchronisation : preuve que les deux nœuds partagent le même état applicatif en temps réel.
 
 Test de bascule
 
@@ -70,6 +70,6 @@ Point d'attention résolu
 Après la bascule PostgreSQL, les comptes synchronisés depuis Active Directory sont apparus temporairement avec l'indicateur « email non vérifié » dans Keycloak, faute d'un mapper LDAP dédié à cet attribut. Corrigé par l'ajout d'un mapper LDAP hardcoded-attribute-mapper (emailVerified=true), sans impact sur le parcours d'authentification ni sur le second facteur (MFA/OTP).
 
 Limites restantes
-Le serveur Web (NGINX/OAuth2 Proxy) reste un point de défaillance unique — pas de redondance à ce stade.
+Le serveur Web (NGINX/OAuth2 Proxy) reste un point de défaillance unique : pas de redondance à ce stade.
 La PKI interne (SRV-PKI) délivre un certificat au contrôleur de domaine, mais Keycloak et NGINX utilisent des certificats auto-signés, sans intégration à la PKI.
-Keycloak n'est pas géré en service systemd — démarrage manuel requis après un redémarrage de VM.
+Keycloak n'est pas géré en service systemd : démarrage manuel requis après un redémarrage de VM.

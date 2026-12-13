@@ -1,4 +1,4 @@
-# Client Setup — Poste Windows 11
+# Client Setup - Poste Windows 11
 
 ## Objectif
 
@@ -15,7 +15,7 @@ Le poste Windows 11 est le point de départ du parcours utilisateur Zero Trust d
 ## Parcours d'authentification depuis le client
 
 1. L'utilisateur accède à `https://192.168.226.142` depuis un navigateur sur le poste Windows 11
-2. NGINX (via `auth_request`) détecte l'absence de session valide → redirection vers `/oauth2/sign_in`
+2. NGINX (via `auth_request`) détecte l'absence de session valide -> redirection vers `/oauth2/sign_in`
 3. OAuth2 Proxy redirige vers Keycloak pour authentification
 4. Keycloak authentifie l'utilisateur via LDAP (SRV-AD1) puis demande le second facteur (MFA/OTP)
 5. Après validation, Keycloak redirige vers l'URL de callback OAuth2 Proxy (`/oauth2/callback`)

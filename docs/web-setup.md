@@ -1,4 +1,4 @@
-# Web Setup — SRV-WEB (NGINX + OAuth2 Proxy)
+# Web Setup - SRV-WEB (NGINX + OAuth2 Proxy)
 
 ## Objectif
 
@@ -54,9 +54,9 @@ Une page personnalisée présente le projet EYDIE-LAB et confirme visuellement q
 
 NGINX utilise la directive `auth_request` pour interroger OAuth2 Proxy avant de servir la ressource :
 
-- Si l'utilisateur est authentifié (session OAuth2 Proxy valide) → NGINX sert la page protégée
-- Si l'utilisateur n'est pas authentifié → redirection vers `/oauth2/sign_in`, qui redirige ensuite vers Keycloak pour authentification (LDAP + MFA)
-- Après authentification réussie sur Keycloak → retour vers OAuth2 Proxy → retour vers NGINX → accès à la page protégée
+- Si l'utilisateur est authentifié (session OAuth2 Proxy valide) -> NGINX sert la page protégée
+- Si l'utilisateur n'est pas authentifié -> redirection vers `/oauth2/sign_in`, qui redirige ensuite vers Keycloak pour authentification (LDAP + MFA)
+- Après authentification réussie sur Keycloak -> retour vers OAuth2 Proxy -> retour vers NGINX -> accès à la page protégée
 
 Principe NGINX (schéma de configuration, à adapter aux chemins réels du déploiement) :
 
@@ -81,11 +81,11 @@ location /oauth2/ {
 
 Le parcours complet a été validé de bout en bout :
 
-**Poste Windows → NGINX → OAuth2 Proxy → Keycloak → authentification → retour vers NGINX → page protégée**
+**Poste Windows -> NGINX -> OAuth2 Proxy -> Keycloak -> authentification -> retour vers NGINX -> page protégée**
 
 ## Points de vigilance
 
-- Le secret du client OIDC `web-nginx` (côté OAuth2 Proxy) ne doit jamais être versionné en clair — voir `.gitignore` (`oauth2-proxy.cfg`, `cookie-secret*`)
+- Le secret du client OIDC `web-nginx` (côté OAuth2 Proxy) ne doit jamais être versionné en clair : voir `.gitignore` (`oauth2-proxy.cfg`, `cookie-secret*`)
 - Le `cookie secret` d'OAuth2 Proxy (utilisé pour chiffrer les cookies de session) est également à exclure du repo
 - Vérifier que l'URL de callback déclarée dans OAuth2 Proxy correspond exactement à celle enregistrée côté client Keycloak, sous peine d'échec de redirection OIDC
 

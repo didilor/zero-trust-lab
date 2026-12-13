@@ -1,4 +1,4 @@
-# Architecture — Zero Trust Lab
+# Architecture - Zero Trust Lab
 
 ## Vue d'ensemble
 
@@ -40,7 +40,7 @@ Ce lab met en œuvre une architecture Zero Trust : chaque accès est authentifi�
 |---|---|---|
 | SRV-PKI | Autorité de certification interne (AD CS) | Émission de certificats pour les services internes (Keycloak, NGINX, LDAPS) |
 | SRV-AD1 | Source d'identité (utilisateurs, groupes) | LDAP/LDAPS vers Keycloak |
-| Keycloak | IAM — fédère l'identité AD, applique le MFA, émet les jetons | LDAP/LDAPS (vers AD), OIDC/HTTPS (vers SRV-WEB) |
+| Keycloak | IAM : fédère l'identité AD, applique le MFA, émet les jetons | LDAP/LDAPS (vers AD), OIDC/HTTPS (vers SRV-WEB) |
 | SRV-WEB | Point d'entrée unique vers les ressources protégées | OIDC/HTTPS (vers Keycloak), HTTPS (vers le client) |
 | Client Windows 11 | Poste utilisateur, initie les requêtes | HTTPS |
 
@@ -64,12 +64,12 @@ Cela évite le recours à des certificats auto-signés (non vérifiables) ou à 
 
 Ce lab est hébergé sur **Proxmox**, sur le même serveur physique que le [SOC home lab](../soc-home-lab), mais sur un **bridge réseau totalement isolé** du bridge SOC. Aucune communication directe n'existe entre les deux par défaut.
 
-La supervision par Wazuh (SOC) passe par un point de contrôle unique — une interface dédiée sur OPNsense — avec des règles limitées à la remontée de logs. Détail complet dans [`interconnexion-soc.md`](interconnexion-soc.md).
+La supervision par Wazuh (SOC) passe par un point de contrôle unique - une interface dédiée sur OPNsense - avec des règles limitées à la remontée de logs. Détail complet dans [`interconnexion-soc.md`](interconnexion-soc.md).
 
 ## Points d'attention pour la suite
 
 - Définir précisément le mode d'authentification du client Windows 11 : certificat machine/utilisateur émis par la PKI, et/ou authentification via le portail OIDC de Keycloak
-- Décider si des scénarios offensifs (contournement MFA, abus de jetons OIDC) seront testés sur ce lab — impacterait la structure du repo (ajout d'un dossier `attack-scenarios/`)
+- Décider si des scénarios offensifs (contournement MFA, abus de jetons OIDC) seront testés sur ce lab : impacterait la structure du repo (ajout d'un dossier `attack-scenarios/`)
 
 ---
 

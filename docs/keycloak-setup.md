@@ -1,4 +1,4 @@
-# Keycloak Setup — IAM (OIDC + MFA)
+# Keycloak Setup - IAM (OIDC + MFA)
 
 ## Objectif
 
@@ -8,7 +8,7 @@ Déployer Keycloak comme fournisseur d'identité central du lab Zero Trust : ré
 
 | Élément | Valeur |
 |---|---|
-| Rôle | IAM — fédération LDAP + OIDC + MFA |
+| Rôle | IAM : fédération LDAP + OIDC + MFA |
 | Source d'identité | SRV-AD1 (Active Directory) |
 | Consommateur | SRV-WEB (NGINX + OAuth2 Proxy) |
 
@@ -72,7 +72,7 @@ Une fois les utilisateurs importés depuis l'AD :
 
 - Le compte de service LDAP utilisé par Keycloak doit être en lecture seule et à privilèges strictement minimaux côté AD
 - LDAPS obligatoire (pas de LDAP en clair) pour respecter le principe de chiffrement systématique du Zero Trust
-- Les secrets clients OIDC et le mot de passe admin Keycloak ne doivent jamais être commités — voir `.gitignore`
+- Les secrets clients OIDC et le mot de passe admin Keycloak ne doivent jamais être commités : voir `.gitignore`
 - Documenter ici le nom exact du realm et du client OIDC créés une fois la configuration stabilisée
 
 ---

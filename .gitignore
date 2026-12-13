@@ -6,7 +6,7 @@ secrets/
 **/*password*
 **/*secret*
 
-# === PKI — certificats et clés privées ===
+# === PKI : certificats et clés privées ===
 *.key
 *.pem
 *.pfx

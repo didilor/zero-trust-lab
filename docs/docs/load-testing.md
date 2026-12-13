@@ -1,4 +1,4 @@
-Test de charge — k6
+Test de charge : k6
 
 Test de charge réalisé sur l'application protégée du lab afin de valider la robustesse de l'architecture sous sollicitation.
 
